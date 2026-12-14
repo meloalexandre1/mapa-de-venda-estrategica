@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de Venda Estratégica — Mundo Empreendedor</title>
+<meta name="description" content="Mapa de Venda Estratégica do Mundo Empreendedor: para cada produto ou serviço, quem compra, quem influencia, quem decide, o que ele resolve, as objeções e o fechamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1423;--blue:#174BDE;--blue-light:#7FA6FF;--off:#F5F5F2;--grey:#D9DEE5;--muted:#9AA7BC;--green:#1FA855;--amber:#E8A33D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope','Montserrat',sans-serif;background:var(--navy);color:var(--off);min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 72px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:36px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;line-height:1.35}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.brand .rule{width:44px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);border:1px solid rgba(127,166,255,.4);padding:6px 12px;border-radius:999px;white-space:nowrap;font-weight:600}
+@media(max-width:560px){header{flex-wrap:wrap}.tag{white-space:normal;text-align:center}}
+.ctx{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:14px}
+h1{font-family:'Montserrat',sans-serif;font-size:clamp(32px,6vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.01em;overflow-wrap:break-word}
+h1 em,h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--blue-light)}
+.lead{color:var(--grey);font-size:17px;line-height:1.65;margin:18px 0 8px;max-width:760px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:15px 24px;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;text-decoration:none;text-align:center}
+.btn:hover{background:#2B5FEE;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(217,222,229,.35);color:var(--off)}
+.btn.whats{background:var(--green)} .btn.whats:hover{background:#25C05F}
+.btn.small{padding:9px 14px;font-size:13px;border-radius:10px}
+.btn.danger{background:transparent;border:1px solid rgba(232,120,120,.5);color:#F0A3A3}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.14);border-radius:20px;padding:26px;margin-top:24px}
+.card h2{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:800}
+.saved-list{display:grid;gap:12px;margin-top:18px}
+.saved{display:flex;justify-content:space-between;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.16);border-radius:16px;padding:16px 18px;flex-wrap:wrap}
+.saved b{font-size:16px;overflow-wrap:anywhere}
+.saved .sub{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.5}
+.saved .ops{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:var(--muted);line-height:1.6;margin-top:14px}
+.meta-fields{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:16px;margin-top:26px}
+@media(max-width:760px){.meta-fields{grid-template-columns:1fr}}
+label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.45}
+input,textarea{width:100%;margin-top:8px;background:rgba(255,255,255,.06);border:1px solid rgba(217,222,229,.25);border-radius:12px;padding:12px 14px;color:var(--off);font-family:inherit;font-size:15.5px;outline:none;line-height:1.5}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--blue-light)}
+input::placeholder,textarea::placeholder{color:#6E7C93}
+.saved-note{color:var(--muted);font-size:12.5px;margin-top:10px;min-height:17px}
+.hint{color:var(--muted);line-height:1.65;margin-top:14px;font-size:14.5px}
+.hint b{color:var(--amber)}
+/* blocos do mapa */
+.bloco{background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.16);border-radius:20px;padding:24px;margin-top:18px;min-width:0}
+.bloco h3{font-family:'Montserrat',sans-serif;font-size:19px;font-weight:800;line-height:1.3}
+.bloco h3 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--blue-light);font-weight:600}
+.guia{color:var(--muted);font-size:13.5px;line-height:1.6;margin-top:6px}
+.secao{margin-top:34px}
+.secao>.ctx{margin-bottom:8px}
+.secao h2{font-family:'Montserrat',sans-serif;font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.15}
+.perfis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.perfis .bloco{margin-top:18px}
+.perfis label{margin-top:16px}
+.perfis textarea{min-height:104px}
+@media(max-width:900px){.perfis{grid-template-columns:1fr}}
+.papel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-light);font-weight:700;margin-bottom:8px}
+/* centro: produto/serviço */
+.centro{background:linear-gradient(160deg,rgba(23,75,222,.30),rgba(23,75,222,.08));border:1.5px solid rgba(127,166,255,.55);border-radius:24px;padding:28px;margin-top:18px}
+.centro .centro-topo{text-align:center;max-width:760px;margin:0 auto}
+.centro .produto-nome{font-family:'Montserrat',sans-serif;font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.centro .produto-nome em{font-family:'Playfair Display',serif;font-style:italic;color:var(--blue-light);font-weight:600}
+.camadas{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-top:26px}
+.seta{display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--blue-light);font-weight:700}
+.camada{background:rgba(11,20,35,.45);border:1px solid rgba(127,166,255,.35);border-radius:18px;padding:20px;min-width:0}
+.camada .num{font-family:'Montserrat',sans-serif;font-size:30px;font-weight:800;color:rgba(127,166,255,.45);line-height:1}
+.camada h4{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;margin-top:8px;line-height:1.3}
+.camada h4 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--blue-light);font-weight:600}
+@media(max-width:900px){
+ .camadas{grid-template-columns:1fr}
+ .seta{transform:rotate(90deg);padding:2px 0}
+}
+/* listas editáveis */
+.itens{list-style:none;margin-top:16px;display:grid;gap:9px}
+.item{display:flex;align-items:flex-start;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(217,222,229,.14);border-radius:12px;padding:6px 8px 6px 12px;min-width:0}
+.item::before{content:"•";color:var(--blue-light);font-weight:800;flex-shrink:0;padding-top:8px}
+.item textarea{margin:0;background:transparent;border:none;padding:7px 2px;font-size:15px;min-width:0;min-height:0;resize:none;overflow:hidden}
+.item textarea:focus{border:none}
+textarea.quem{min-height:0;resize:none;overflow:hidden}
+.remove{background:none;border:none;cursor:pointer;color:var(--muted);font-size:17px;line-height:1;padding:6px;flex-shrink:0}
+.remove:hover{color:#F0A3A3}
+.add-row{display:flex;gap:9px;margin-top:14px}
+.add-row input{margin:0;min-width:0}
+.add-row button{flex-shrink:0}
+.sem-itens{color:#6E7C93;font-size:13.5px;margin-top:14px;font-style:italic}
+/* objeções */
+.pares{display:grid;gap:14px;margin-top:18px}
+.par{display:grid;grid-template-columns:1fr auto 1fr auto;gap:12px;align-items:start;background:rgba(255,255,255,.04);border:1px solid rgba(217,222,229,.16);border-radius:16px;padding:18px}
+.par textarea{min-height:78px}
+.par .seta{padding-top:34px}
+.par .remove{margin-top:30px}
+@media(max-width:760px){
+ .par{grid-template-columns:1fr}
+ .par .seta{transform:rotate(90deg);padding:0}
+ .par .remove{margin-top:0;justify-self:end}
+}
+/* desafios + fechamento */
+.duas{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+@media(max-width:900px){.duas{grid-template-columns:1fr}}
+.fechamento label{margin-top:16px}
+.fechamento label:first-of-type{margin-top:18px}
+.resp-prazo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.resp-prazo{grid-template-columns:1fr}}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(max-width:640px){.actions{grid-template-columns:1fr}}
+.hidden{display:none!important}
+footer{margin-top:52px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7;letter-spacing:.06em}
+.print-head{display:none}
+@media print{
+  @page{size:A4 portrait;margin:14mm 12mm}
+  body{background:#fff;color:#0B1423}
+  .wrap{max-width:100%;padding:0}
+  header,.toolbar,.actions,.add-row,.remove,footer .noprint,#home,.hint,.saved-note{display:none!important}
+  #map-view{display:block!important}
+  .print-head{display:block;margin-bottom:14px;border-bottom:2px solid #0B1423;padding-bottom:12px}
+  .print-head .brand{color:#0B1423;font-size:18px}
+  .print-head .rule{width:56px;height:4px;background:#174BDE;margin:8px 0;border-radius:2px}
+  .print-head .sub{color:#3A465C;font-size:12.5px}
+  h1{font-size:30px} h1 em,h2 em,.bloco h3 em,.camada h4 em,.centro .produto-nome em{color:#174BDE}
+  .lead{color:#3A465C;font-size:14px}
+  .ctx,.papel{color:#174BDE}
+  .secao{margin-top:22px}
+  .meta-fields{grid-template-columns:1.2fr .8fr 1.2fr;margin-top:16px}
+  input[type="date"]::-webkit-calendar-picker-indicator{display:none}
+  .bloco,.par{background:#F5F5F2;border-color:#C9D2DE;break-inside:avoid;padding:18px}
+  .perfis{grid-template-columns:repeat(3,1fr)}
+  .duas{grid-template-columns:1fr 1.25fr}
+  .centro{background:#EDF2FD;border-color:#174BDE;padding:20px}
+  .camadas{grid-template-columns:1fr auto 1fr auto 1fr}
+  .camada{background:#fff;border-color:#B9CBEF;padding:14px;break-inside:avoid}
+  .secao>.ctx,.secao>h2{break-after:avoid}
+  .camada .num{color:#174BDE;opacity:.45}
+  .seta{color:#174BDE;transform:none;padding:0}
+  .par{grid-template-columns:1fr auto 1fr}
+  .par .seta{padding-top:26px;transform:none}
+  .guia{color:#5A6B84}
+  input,textarea{background:transparent;border:none;color:#0B1423;padding:4px 2px}
+  textarea{min-height:0;resize:none;overflow:hidden;field-sizing:content;height:auto!important}
+  .item{background:#fff;border-color:#D9DEE5;break-inside:avoid}
+  .item::before{color:#174BDE}
+  label{color:#5A6B84}
+  input::placeholder,textarea::placeholder{color:transparent}
+  .sem-itens{color:#8A97AB}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Mundo Empreendedor<small>@mundoempreendedor.hub</small><div class="rule"></div></div>
+  <div class="tag">Ferramenta de estratégia</div>
+</header>
+
+<section id="home">
+  <div class="ctx">Mapa de Venda Estratégica · um mapa por produto</div>
+  <h1>Quem compra, por que compra — e o que <em>trava</em> a venda</h1>
+  <p class="lead">Um mapa para cada produto ou serviço: o segmento, quem usa, quem influencia e quem decide; o que o produto é, o que ele entrega e qual problema resolve; as objeções com a quebra de cada uma — até o fechamento com próximo passo, responsável e prazo.</p>
+  <div class="toolbar">
+    <button class="btn" id="new-btn" type="button">+ Novo mapa</button>
+    <button class="btn ghost hidden" id="continue-btn" type="button">Continuar o atual</button>
+  </div>
+  <div class="card">
+    <h2>Mapas salvos</h2>
+    <div class="saved-list" id="saved-list"></div>
+    <p class="empty hidden" id="saved-empty">Nenhum mapa salvo ainda. Crie o primeiro pelo produto que mais precisa vender — um mapa de cada vez, sem misturar ofertas.</p>
+  </div>
+</section>
+
+<section id="map-view" class="hidden">
+  <div class="print-head">
+    <div class="brand">Mundo Empreendedor</div>
+    <div class="rule"></div>
+    <div class="sub">Negócios conectados. Crescimento com direção. · Mapa de Venda Estratégica</div>
+  </div>
+  <div class="ctx">Mapa de Venda Estratégica</div>
+  <h1 id="map-title">Mapa de Venda <em>Estratégica</em></h1>
+
+  <div class="meta-fields">
+    <div><label for="projeto">Projeto / empresa</label><input type="text" id="projeto" placeholder="Ex.: Loja do bairro — linha premium"></div>
+    <div><label for="data-mapa">Data</label><input type="date" id="data-mapa"></div>
+    <div><label for="produto">Produto / serviço</label><input type="text" id="produto" placeholder="Ex.: Consultoria de implantação em 30 dias"></div>
+  </div>
+  <div class="saved-note" id="saved-note">Salvamento automático ativado neste aparelho.</div>
+  <p class="hint">Frases curtas, como post-its. Se uma camada do centro não conecta com a seguinte — <b>característica sem benefício, benefício sem problema</b> — é ali que a venda está vazando.</p>
+
+  <div class="secao">
+    <div class="ctx">01 · Para quem</div>
+    <h2>Segmento de <em>cliente</em></h2>
+    <div class="bloco">
+      <h3>Quem é o <em>segmento</em>?</h3>
+      <p class="guia">Recorte sem medo: tipo de empresa ou pessoa, porte, momento, região. Segmento largo demais vira abordagem genérica — e abordagem genérica não vende.</p>
+      <textarea id="segmento" placeholder="Ex.: pequenas lojas de varejo da região, 2 a 10 funcionários, vendendo só no balcão e no WhatsApp…"></textarea>
+    </div>
+    <div class="perfis" id="perfis"></div>
+  </div>
+
+  <div class="secao">
+    <div class="ctx">02 · O centro da venda</div>
+    <h2>Produto / <em>serviço</em></h2>
+    <div class="centro">
+      <div class="centro-topo">
+        <div class="papel">No centro do mapa</div>
+        <div class="produto-nome" id="centro-produto">Produto / <em>serviço</em></div>
+        <p class="guia">Três camadas, nesta ordem: o que ele é → o que ele entrega → qual problema ele tira da frente do cliente. Cliente não compra característica; compra o problema resolvido.</p>
+      </div>
+      <div class="camadas" id="camadas"></div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <div class="ctx">03 · O que trava</div>
+    <h2>Objeções e <em>quebra de objeções</em></h2>
+    <div class="bloco">
+      <p class="guia" style="margin-top:0">A objeção como o cliente fala — sem suavizar — e, ao lado, a resposta que desmonta a trava com prova, número ou próximo passo pequeno. Objeção sem quebra escrita é venda perdida na conversa.</p>
+      <div class="pares" id="pares"></div>
+      <p class="sem-itens hidden" id="pares-vazio">Nenhuma objeção mapeada ainda — adicione a primeira abaixo.</p>
+      <div class="add-row"><button class="btn small" type="button" id="add-par">+ Adicionar objeção</button></div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <div class="ctx">04 · Da trava ao fechamento</div>
+    <h2>Desafios e <em>fechamento</em></h2>
+    <div class="duas">
+      <div class="bloco">
+        <h3><em>Desafios</em> da venda</h3>
+        <p class="guia">O que dificulta vender este produto hoje: concorrência, preço percebido, falta de prova, canal, timing… Nomear o desafio é metade da estratégia.</p>
+        <ul class="itens" id="itens-desafios"></ul>
+        <p class="sem-itens hidden" id="vazio-desafios">Nenhum desafio mapeado ainda — adicione o primeiro abaixo.</p>
+        <div class="add-row"><input type="text" id="add-desafios" placeholder="Ex.: cliente compara só pelo preço" aria-label="Novo desafio">
+        <button class="btn small" type="button" id="add-desafio-btn">Adicionar</button></div>
+      </div>
+      <div class="bloco fechamento">
+        <h3>Estratégia de <em>fechamento</em></h3>
+        <label for="fech-estrategia">Estratégia</label>
+        <textarea id="fech-estrategia" placeholder="Ex.: diagnóstico gratuito de 20 min → proposta com o problema quantificado → condição de entrada só até sexta…"></textarea>
+        <label for="fech-proximo">Próximo passo</label>
+        <textarea id="fech-proximo" placeholder="Ex.: enviar a proposta e agendar a ligação de decisão com o decisor presente" style="min-height:64px"></textarea>
+        <div class="resp-prazo">
+          <div><label for="fech-responsavel">Responsável</label><input type="text" id="fech-responsavel" placeholder="Ex.: Ana Flávia"></div>
+          <div><label for="fech-prazo">Prazo</label><input type="text" id="fech-prazo" placeholder="Ex.: até sexta, 18h"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="pdf-btn" type="button">Baixar PDF / Imprimir</button>
+    <a class="btn whats" id="whats-btn" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+    <button class="btn ghost" id="back-home" type="button">← Voltar aos mapas</button>
+    <button class="btn danger" id="delete-current" type="button">Excluir este mapa</button>
+  </div>
+</section>
+
+<footer>
+  <div class="noprint">Mundo Empreendedor · Negócios conectados. Crescimento com direção.</div>
+  <div>SERVIR · ENTREGAR · PERTENCER</div>
+</footer>
+</div>
+
+<script>
+"use strict";
+const PERFIS=[
+ {id:"usuario",papel:"Perfil do cliente · 1 de 3",titulo:'O <em>usuário</em>',
+  guia:"Quem usa no dia a dia. É quem sente a dor na rotina — e quem pode sabotar ou defender a compra depois.",
+  quemPh:"Ex.: a vendedora do balcão",importaPh:"Ex.: quer parar de anotar pedido em caderno e perder venda no WhatsApp…"},
+ {id:"influenciador",papel:"Perfil do cliente · 2 de 3",titulo:'O <em>influenciador</em>',
+  guia:"Quem opina, indica e pesa na decisão sem assinar o cheque: sócio, contador, cônjuge, equipe, referência do segmento.",
+  quemPh:"Ex.: o contador da loja",importaPh:"Ex.: valoriza número fechado no fim do mês e zero retrabalho para ele…"},
+ {id:"decisor",papel:"Perfil do cliente · 3 de 3",titulo:'O <em>decisor</em>',
+  guia:"Quem aprova e paga. Sem falar a língua dele — retorno, risco e prazo — a venda morre no “vou pensar”.",
+  quemPh:"Ex.: o dono da loja",importaPh:"Ex.: decide pelo retorno em até 60 dias e pelo medo de ficar para trás do concorrente…"}
+];
+const CAMADAS=[
+ {id:"caracteristicas",num:"01",titulo:'<em>Características</em>',guia:"O que ele é: formato, itens, prazos, condições.",ph:"Ex.: implantação em 30 dias, com treinamento da equipe"},
+ {id:"beneficios",num:"02",titulo:'<em>Benefícios</em>',guia:"O que ele entrega na prática, na vida do cliente.",ph:"Ex.: pedido registrado na hora, sem depender da memória"},
+ {id:"problemas",num:"03",titulo:'Qual problema <em>resolve</em>',guia:"A dor que sai da frente. É isto que o cliente compra.",ph:"Ex.: para de perder venda por pedido esquecido"}
+];
+const KEY="mundo.mapa-venda-estrategica.v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let mapas=load(),atualId=null,saveTimer=null;
+
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)?v:[];}catch(e){return[];}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(mapas));}catch(e){}}
+function atual(){return mapas.find(m=>m.id===atualId)||null;}
+function nomeMapa(m){return String(m.produto||"").trim()||String(m.projeto||"").trim()||"Mapa sem produto";}
+function totalItens(m){
+  const listas=CAMADAS.reduce((s,c)=>s+((m.camadas||{})[c.id]||[]).length,0);
+  return listas+((m.objecoes||[]).length)+((m.desafios||[]).length);
+}
+function fmtData(ts){return new Date(ts).toLocaleDateString("pt-BR")+" às "+new Date(ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});}
+function autogrow(el){if(!el)return;el.style.height="auto";el.style.height=el.scrollHeight+"px";}
+function ajustarCampos(){document.querySelectorAll("#map-view .item textarea,#map-view textarea.quem").forEach(autogrow);}
+function mostrar(id){["home","map-view"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+
+function novoMapa(){
+  const hoje=new Date();const iso=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0")+"-"+String(hoje.getDate()).padStart(2,"0");
+  const perfis={},camadas={};
+  PERFIS.forEach(p=>perfis[p.id]={quem:"",importa:""});
+  CAMADAS.forEach(c=>camadas[c.id]=[]);
+  return {id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+    projeto:"",data:iso,produto:"",segmento:"",perfis:perfis,camadas:camadas,
+    objecoes:[],desafios:[],
+    fechamento:{estrategia:"",proximoPasso:"",responsavel:"",prazo:""},
+    criadoEm:Date.now(),atualizadoEm:Date.now()};
+}
+function normalizar(m){
+  const base=novoMapa();
+  m.projeto=m.projeto||"";m.data=m.data||base.data;m.produto=m.produto||"";m.segmento=m.segmento||"";
+  m.perfis=m.perfis||{};PERFIS.forEach(p=>{m.perfis[p.id]=m.perfis[p.id]||{quem:"",importa:""};});
+  m.camadas=m.camadas||{};CAMADAS.forEach(c=>{if(!Array.isArray(m.camadas[c.id]))m.camadas[c.id]=[];});
+  if(!Array.isArray(m.objecoes))m.objecoes=[];
+  if(!Array.isArray(m.desafios))m.desafios=[];
+  m.fechamento=m.fechamento||{estrategia:"",proximoPasso:"",responsavel:"",prazo:""};
+  return m;
+}
+function renderSaved(){
+  const list=$("saved-list");list.innerHTML="";
+  const ordenados=[...mapas].sort((a,b)=>b.atualizadoEm-a.atualizadoEm);
+  $("saved-empty").classList.toggle("hidden",ordenados.length>0);
+  $("continue-btn").classList.toggle("hidden",!atual());
+  ordenados.forEach(m=>{
+    const div=document.createElement("div");div.className="saved";
+    const sub=[m.projeto&&m.produto?m.projeto:"",totalItens(m)+" itens mapeados","atualizado em "+fmtData(m.atualizadoEm)].filter(Boolean).join(" · ");
+    div.innerHTML=`<div><b>${esc(nomeMapa(m))}</b><div class="sub">${esc(sub)}</div></div>
+      <div class="ops"><button class="btn small" data-open="${m.id}">Abrir / editar</button>
+      <button class="btn small danger" data-del="${m.id}">Excluir</button></div>`;
+    list.appendChild(div);
+  });
+  list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>abrir(b.dataset.open));
+  list.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>excluir(b.dataset.del));
+}
+function excluir(id){
+  const m=mapas.find(x=>x.id===id);if(!m)return;
+  if(!confirm("Excluir o mapa de “"+nomeMapa(m)+"”? Essa ação não tem volta."))return;
+  mapas=mapas.filter(x=>x.id!==id);
+  if(atualId===id)atualId=null;
+  persist();renderSaved();mostrar("home");
+}
+function abrir(id){
+  atualId=id;const m=atual();if(!m)return;
+  buildMap(normalizar(m));mostrar("map-view");ajustarCampos();
+}
+function touch(){
+  const m=atual();if(!m)return;
+  m.atualizadoEm=Date.now();
+  clearTimeout(saveTimer);
+  $("saved-note").textContent="Salvando…";
+  saveTimer=setTimeout(()=>{persist();$("saved-note").textContent="Salvo automaticamente às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" neste aparelho.";},350);
+  updateWhats();
+}
+function perfilHTML(p){
+  return `<div class="bloco">
+    <div class="papel">${esc(p.papel)}</div>
+    <h3>${p.titulo}</h3><p class="guia">${esc(p.guia)}</p>
+    <label for="perfil-${p.id}-quem">Quem é</label>
+    <textarea class="quem" rows="1" id="perfil-${p.id}-quem" placeholder="${esc(p.quemPh)}"></textarea>
+    <label for="perfil-${p.id}-importa">O que importa para ele</label>
+    <textarea id="perfil-${p.id}-importa" placeholder="${esc(p.importaPh)}"></textarea>
+  </div>`;
+}
+function camadaHTML(c){
+  return `<div class="camada">
+    <div class="num">${c.num}</div>
+    <h4>${c.titulo}</h4><p class="guia">${esc(c.guia)}</p>
+    <ul class="itens" id="itens-${c.id}"></ul>
+    <p class="sem-itens hidden" id="vazio-${c.id}">Nenhum item ainda — adicione o primeiro abaixo.</p>
+    <div class="add-row"><input type="text" id="add-${c.id}" placeholder="${esc(c.ph)}" aria-label="Novo item em ${c.id}">
+    <button class="btn small" type="button" data-add="${c.id}">Adicionar</button></div>
+  </div>`;
+}
+function tituloMapa(m){
+  const produto=String(m.produto||"").trim();
+  $("map-title").innerHTML=produto?"Vender <em>"+esc(produto)+"</em>":'Mapa de Venda <em>Estratégica</em>';
+  $("centro-produto").innerHTML=produto?esc(produto):'Produto / <em>serviço</em>';
+}
+function buildMap(m){
+  tituloMapa(m);
+  $("projeto").value=m.projeto||"";
+  $("data-mapa").value=m.data||"";
+  $("produto").value=m.produto||"";
+  $("segmento").value=m.segmento||"";
+  $("perfis").innerHTML=PERFIS.map(perfilHTML).join("");
+  PERFIS.forEach(p=>{
+    $("perfil-"+p.id+"-quem").value=m.perfis[p.id].quem||"";
+    $("perfil-"+p.id+"-importa").value=m.perfis[p.id].importa||"";
+  });
+  $("camadas").innerHTML=CAMADAS.map(camadaHTML).join('<div class="seta" aria-hidden="true">→</div>');
+  $("fech-estrategia").value=m.fechamento.estrategia||"";
+  $("fech-proximo").value=m.fechamento.proximoPasso||"";
+  $("fech-responsavel").value=m.fechamento.responsavel||"";
+  $("fech-prazo").value=m.fechamento.prazo||"";
+  CAMADAS.forEach(c=>renderLista(c.id));
+  renderLista("desafios");
+  renderPares();
+  bindMap();
+  updateWhats();
+}
+/* listas editáveis: camadas do centro + desafios (itens são textos) */
+function listaDe(m,id){return id==="desafios"?m.desafios:m.camadas[id];}
+function renderLista(id){
+  const m=atual();if(!m)return;
+  const ul=$("itens-"+id);if(!ul)return;
+  const itens=listaDe(m,id);
+  ul.innerHTML="";
+  $("vazio-"+id).classList.toggle("hidden",itens.length>0);
+  itens.forEach((texto,idx)=>{
+    const li=document.createElement("li");li.className="item";
+    li.innerHTML=`<textarea rows="1" aria-label="Item">${esc(texto)}</textarea>
+      <button type="button" class="remove" title="Remover item" aria-label="Remover item">×</button>`;
+    li.querySelector(".remove").onclick=()=>{listaDe(m,id).splice(idx,1);renderLista(id);touch();};
+    const campo=li.querySelector("textarea");campo.addEventListener("input",e=>{listaDe(m,id)[idx]=e.target.value;autogrow(e.target);touch();});campo.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}});
+    ul.appendChild(li);
+  });
+}
+function adicionarItem(id){
+  const m=atual();if(!m)return;
+  const input=$("add-"+id);const texto=input.value.trim();
+  if(!texto){input.focus();return;}
+  listaDe(m,id).push(texto);
+  input.value="";renderLista(id);touch();input.focus();
+}
+/* objeções × quebra */
+function renderPares(){
+  const m=atual();if(!m)return;
+  const box=$("pares");box.innerHTML="";
+  $("pares-vazio").classList.toggle("hidden",m.objecoes.length>0);
+  m.objecoes.forEach((par,idx)=>{
+    const div=document.createElement("div");div.className="par";
+    div.innerHTML=`<div><label>Objeção ${idx+1} — como o cliente fala</label>
+        <textarea data-campo="objecao" placeholder="Ex.: “Tá caro, vou ver com meu sócio…”">${esc(par.objecao)}</textarea></div>
+      <div class="seta" aria-hidden="true">→</div>
+      <div><label>Quebra da objeção</label>
+        <textarea data-campo="quebra" placeholder="Ex.: mostrar o custo de um mês parado e propor começar pelo módulo menor…">${esc(par.quebra)}</textarea></div>
+      <button type="button" class="remove" title="Remover objeção" aria-label="Remover objeção">×</button>`;
+    div.querySelectorAll("textarea").forEach(t=>t.addEventListener("input",e=>{par[e.target.dataset.campo]=e.target.value;touch();}));
+    div.querySelector(".remove").onclick=()=>{m.objecoes.splice(idx,1);renderPares();touch();};
+    box.appendChild(div);
+  });
+}
+function bindMap(){
+  const m=atual();if(!m)return;
+  const liga=(id,fn)=>{const el=$(id);el.oninput=()=>{fn(el.value);touch();};};
+  liga("projeto",v=>m.projeto=v);
+  liga("data-mapa",v=>m.data=v);
+  liga("produto",v=>{m.produto=v;tituloMapa(m);});
+  liga("segmento",v=>m.segmento=v);
+  PERFIS.forEach(p=>{
+    liga("perfil-"+p.id+"-quem",v=>m.perfis[p.id].quem=v);
+    liga("perfil-"+p.id+"-importa",v=>m.perfis[p.id].importa=v);
+  });
+  liga("fech-estrategia",v=>m.fechamento.estrategia=v);
+  liga("fech-proximo",v=>m.fechamento.proximoPasso=v);
+  liga("fech-responsavel",v=>m.fechamento.responsavel=v);
+  liga("fech-prazo",v=>m.fechamento.prazo=v);
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>adicionarItem(b.dataset.add));
+  CAMADAS.forEach(c=>{
+    $("add-"+c.id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();adicionarItem(c.id);}});
+  });
+  $("add-desafio-btn").onclick=()=>adicionarItem("desafios");
+  $("add-desafios").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();adicionarItem("desafios");}});
+  $("add-par").onclick=()=>{
+    m.objecoes.push({objecao:"",quebra:""});renderPares();touch();
+    const areas=$("pares").querySelectorAll("textarea");
+    if(areas.length)areas[areas.length-2].focus();
+  };
+}
+function limpo(s){return String(s||"").trim();}
+function updateWhats(){
+  const m=atual();if(!m)return;
+  const linhas=["*Mapa de Venda Estratégica — Mundo Empreendedor*"];
+  if(limpo(m.produto))linhas.push("*Produto/serviço:* "+limpo(m.produto));
+  if(limpo(m.projeto))linhas.push("*Projeto/empresa:* "+limpo(m.projeto));
+  if(limpo(m.segmento))linhas.push("*Segmento:* "+limpo(m.segmento).slice(0,280));
+  const rotulos={usuario:"Usuário",influenciador:"Influenciador",decisor:"Decisor"};
+  PERFIS.forEach(p=>{
+    const quem=limpo(m.perfis[p.id].quem),importa=limpo(m.perfis[p.id].importa);
+    if(quem||importa)linhas.push("*"+rotulos[p.id]+":* "+[quem,importa].filter(Boolean).join(" — ").slice(0,280));
+  });
+  const rotulosCamada={caracteristicas:"Características",beneficios:"Benefícios",problemas:"Problema que resolve"};
+  CAMADAS.forEach(c=>{
+    const itens=(m.camadas[c.id]||[]).map(limpo).filter(Boolean);
+    if(itens.length)linhas.push("*"+rotulosCamada[c.id]+":*\n"+itens.slice(0,5).map(i=>"• "+i).join("\n"));
+  });
+  const pares=(m.objecoes||[]).filter(p=>limpo(p.objecao)||limpo(p.quebra));
+  if(pares.length){
+    linhas.push("*Objeções × quebra:*");
+    pares.slice(0,4).forEach(p=>{
+      linhas.push("• "+(limpo(p.objecao)||"(objeção)")+(limpo(p.quebra)?" → "+limpo(p.quebra):""));
+    });
+  }
+  const desafios=(m.desafios||[]).map(limpo).filter(Boolean);
+  if(desafios.length)linhas.push("*Desafios:*\n"+desafios.slice(0,5).map(i=>"• "+i).join("\n"));
+  const f=m.fechamento;
+  if(limpo(f.estrategia))linhas.push("*Fechamento:* "+limpo(f.estrategia).slice(0,280));
+  if(limpo(f.proximoPasso))linhas.push("*Próximo passo:* "+limpo(f.proximoPasso).slice(0,220));
+  const resp=[limpo(f.responsavel),limpo(f.prazo)].filter(Boolean).join(" · ");
+  if(resp)linhas.push("*Responsável/prazo:* "+resp);
+  linhas.push("Mapa completo no PDF.");
+  $("whats-btn").href="https://wa.me/?text="+encodeURIComponent(linhas.join("\n"));
+}
+/* impressão: expande textareas para nada cortar no PDF */
+function prepararPrint(){
+  document.querySelectorAll("#map-view textarea").forEach(t=>{
+    t.dataset.alturaAnterior=t.style.height||"";
+    t.style.height="auto";t.style.height=(t.scrollHeight+4)+"px";
+  });
+}
+function restaurarPrint(){
+  document.querySelectorAll("#map-view textarea").forEach(t=>{t.style.height=t.dataset.alturaAnterior||"";});
+}
+window.addEventListener("beforeprint",prepararPrint);
+window.addEventListener("afterprint",restaurarPrint);
+$("new-btn").onclick=()=>{const m=novoMapa();mapas.push(m);persist();abrir(m.id);};
+$("continue-btn").onclick=()=>{if(atual())abrir(atualId);};
+$("back-home").onclick=()=>{persist();renderSaved();mostrar("home");};
+$("delete-current").onclick=()=>{if(atualId)excluir(atualId);};
+$("pdf-btn").onclick=()=>window.print();
+renderSaved();
+</script>
+</body>
+</html>
